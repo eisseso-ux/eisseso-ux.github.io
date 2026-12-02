@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RED | 2026 | Olivia Eisses</title>
+    <meta name="description" content="About the RED | 2026 exhibition at the Lawrence Arts Center." />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" type="image/svg+xml" href="images/logos/slug logo plain.svg" />
+  </head>
+  <body>
+    <header class="site-header compact-header">
+      <div class="container header-row">
+        <div class="header-left">
+          <img src="images/logos/oliviaeissesnamelogo.svg" alt="Olivia Eisses" class="site-signature" />
+          <img src="images/logos/slug logo plain.svg" alt="Slug logo" class="slug-logo header-slug-logo" />
+        </div>
+        <div class="header-right">
+          <nav class="main-nav" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <div class="nav-dropdown">
+              <a href="projects.html" class="drop-toggle" aria-haspopup="true" aria-expanded="false">Artwork</a>
+              <div class="dropdown-menu" aria-label="Project categories">
+                <a href="sculpture.html">Exhibitions</a>
+                <a href="drawing-printmaking-painting.html">2 Dimensional</a>
+              </div>
+            </div>
+            <a href="plush.html">Fleece Animals</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main class="show-about-main">
+      <div class="container show-about-container">
+        <a href="sculpture.html#red-2026" class="back-link" aria-label="Back to exhibitions">
+          <span class="back-arrow" aria-hidden="true">
+            <svg viewBox="0 0 18 18" aria-hidden="true" focusable="false">
+              <path d="M11.5 5L7 9l4.5 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span>Back</span>
+        </a>
+
+        <div class="show-about-text">
+          <section class="show-about-section show-about-paragraphs">
+            <h1>RED | 2026</h1>
+            <p>
+              Red tape, red flag, seeing red, painting the town red. What does it mean to represent the color red? Often, we associate the color red with intense emotion or a warning. Other times, we think of flowers, birds, or hearts. The Lawrence Arts Center invited artists to submit artwork that relates to the subject/color “red” which was open to the artist’s interpretation.
+            </p>
+            <p><a href="https://lawrenceartscenter.org/event/red-juried-exhibition-2/" target="_blank" rel="noreferrer">more info</a></p>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <img src="images/logos/slug logo plain.svg" alt="Slug logo" class="slug-logo footer-slug-logo" />
+        <p>&copy; <span id="year"></span> Olivia Eisses. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script src="gallery.js"></script>
+    <script>
+      document.getElementById('year') && (document.getElementById('year').textContent = new Date().getFullYear());
+      (function(){
+        const DELAY = 300;
+        document.querySelectorAll('.nav-dropdown').forEach(drop => {
+          let timeout = null;
+          const toggle = drop.querySelector('.drop-toggle');
+          function open(){
+            clearTimeout(timeout);
+            drop.classList.add('open');
+            if(toggle) toggle.setAttribute('aria-expanded','true');
+          }
+          function close(){
+            clearTimeout(timeout);
+            timeout = setTimeout(()=>{
+              drop.classList.remove('open');
+              if(toggle) toggle.setAttribute('aria-expanded','false');
+            }, DELAY);
+          }
+          drop.addEventListener('mouseenter', open);
+          drop.addEventListener('mouseleave', close);
+          drop.addEventListener('focusin', open);
+          drop.addEventListener('focusout', close);
+        });
+      })();
+    </script>
+  </body>
+</html>

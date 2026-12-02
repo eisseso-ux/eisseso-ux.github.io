@@ -297,7 +297,9 @@ function renderGalleryFromData(rootId = 'gallery', captionsByPath = {}) {
                 ? { id: 'hideous-darlings-2023', href: 'hideous-darlings-about.html' }
                 : titleKey.includes('befriending wilderness')
                     ? { id: 'befriending-wilderness-2026', href: 'befriending-wilderness-about.html' }
-                    : null;
+                    : titleKey === 'red | 2026'
+                        ? { id: 'red-2026', href: 'red-exhibition-about.html' }
+                        : null;
 
             if (showAboutPage) {
                 section.id = showAboutPage.id;
