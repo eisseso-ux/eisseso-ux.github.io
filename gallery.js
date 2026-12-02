@@ -586,6 +586,10 @@ async function loadFolderGalleries(options = {}) {
         folders.map(async (folder) => {
             const folderPath = `${normalizedBase}/${folder}`;
             const jsonPath = `${folderPath}/gallery.json`;
+            const readableTitle = readableFolderName(folder);
+            const folderTitle = normalizedBase === 'images/Exhibitions'
+                ? readableTitle.replace(/\s+(\d{4})$/, ' | $1')
+                : readableTitle;
 
             try {
                 const [resp, captionMap] = await Promise.all([
@@ -594,12 +598,12 @@ async function loadFolderGalleries(options = {}) {
                 ]);
                 if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
                 const data = await resp.json();
-                const parsed = normalizeGalleryData(data, readableFolderName(folder));
+                const parsed = normalizeGalleryData(data, folderTitle);
 
                 return parsed.map((section) => {
                     const sectionImages = section.images || [];
                     return {
-                        title: section.title || readableFolderName(folder),
+                        title: section.title || folderTitle,
                         description: section.description || '',
                         collapsible: true,
                         images: sectionImages.map((entry) => {

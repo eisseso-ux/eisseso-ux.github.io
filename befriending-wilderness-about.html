@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About the Exhibition | Befriending Wilderness</title>
+    <meta name="description" content="About the Befriending Wilderness exhibition at Wheaton College." />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" type="image/svg+xml" href="images/logos/slug logo plain.svg" />
+  </head>
+  <body>
+    <header class="site-header compact-header">
+      <div class="container header-row">
+        <div class="header-left">
+          <img src="images/logos/oliviaeissesnamelogo.svg" alt="Olivia Eisses" class="site-signature" />
+          <img src="images/logos/slug logo plain.svg" alt="Slug logo" class="slug-logo header-slug-logo" />
+        </div>
+        <div class="header-right">
+          <nav class="main-nav" aria-label="Main navigation">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <div class="nav-dropdown">
+              <a href="projects.html" class="drop-toggle" aria-haspopup="true" aria-expanded="false">Artwork</a>
+              <div class="dropdown-menu" aria-label="Project categories">
+                <a href="sculpture.html">Exhibitions</a>
+                <a href="drawing-printmaking-painting.html">2 Dimensional</a>
+              </div>
+            </div>
+            <a href="plush.html">Fleece Animals</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main class="show-about-main">
+      <div class="container show-about-container">
+        <a href="sculpture.html#befriending-wilderness-2026" class="back-link" aria-label="Back to exhibitions">
+          <span class="back-arrow" aria-hidden="true">
+            <svg viewBox="0 0 18 18" aria-hidden="true" focusable="false">
+              <path d="M11.5 5L7 9l4.5 4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span>Back</span>
+        </a>
+
+        <div class="show-about-text">
+          <section class="show-about-section show-about-paragraphs befriending-wilderness-copy">
+            <h1 class="befriending-wilderness-title">Befriending Wilderness</h1>
+            <p class="befriending-wilderness-subtitle"><em>Featuring Wheaton College Alumni and Faculty</em></p>
+            <p>
+              What does it mean as an artist to pass through seasons of confusion, disorientation, or despair? Befriending Wilderness takes up this question, using "wilderness" not simply as a description of landscape but as a metaphor for the disorienting passages that mark a creative life.
+            </p>
+            <p>
+              The works in this exhibition are personal responses to that inquiry. Artists were invited to submit a single work that depicts or embodies their own experience of creative, spiritual, or vocational wilderness. So, the show is both a collection of individual testimonies and a platform for shared conversation.
+            </p>
+            <p>
+              This exhibition is part of "Befriending Wilderness: Intergenerational Formation in Contemporary Art," a year long collaboration between Wheaton College’s Art Department and Biola University’s Center for Christianity, Culture, and the Arts. The project listens to the wilderness experiences of Christian visual artists, gathering not only stories of struggle but the wisdom earned in navigating them. It seeks to acknowledge the challenges to mental and spiritual well being among artists and foster an intergenerational conversation about sustaining one’s artistic practice through seasons of uncertainty.
+            </p>
+            <p><a href="https://www.wheaton.edu/academics/departments/art/walford-art-gallery/befriending-wilderness#about" target="_blank" rel="noreferrer">more info</a></p>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <img src="images/logos/slug logo plain.svg" alt="Slug logo" class="slug-logo footer-slug-logo" />
+        <p>&copy; <span id="year"></span> Olivia Eisses. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script src="gallery.js"></script>
+    <script>
+      document.getElementById('year') && (document.getElementById('year').textContent = new Date().getFullYear());
+      (function(){
+        const DELAY = 300;
+        document.querySelectorAll('.nav-dropdown').forEach(drop => {
+          let timeout = null;
+          const toggle = drop.querySelector('.drop-toggle');
+          function open(){
+            clearTimeout(timeout);
+            drop.classList.add('open');
+            if(toggle) toggle.setAttribute('aria-expanded','true');
+          }
+          function close(){
+            clearTimeout(timeout);
+            timeout = setTimeout(()=>{
+              drop.classList.remove('open');
+              if(toggle) toggle.setAttribute('aria-expanded','false');
+            }, DELAY);
+          }
+          drop.addEventListener('mouseenter', open);
+          drop.addEventListener('mouseleave', close);
+          drop.addEventListener('focusin', open);
+          drop.addEventListener('focusout', close);
+        });
+      })();
+    </script>
+  </body>
+</html>

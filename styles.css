@@ -1036,6 +1036,15 @@ a {
   text-indent: 2em;
 }
 
+.befriending-wilderness-title {
+  margin-bottom: 1.5rem;
+}
+
+.befriending-wilderness-copy .befriending-wilderness-subtitle {
+  margin: 0 0 2rem;
+  text-indent: 0;
+}
+
 .show-about-quote {
   text-align: left;
 }
