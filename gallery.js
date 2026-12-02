@@ -292,10 +292,17 @@ function renderGalleryFromData(rootId = 'gallery', captionsByPath = {}) {
             h2.className = 'section-title';
             h2.textContent = categoryTitle;
 
-            if (categoryTitle.toLowerCase().includes('hideous darlings')) {
-                section.id = 'hideous-darlings-2023';
+            const titleKey = categoryTitle.toLowerCase();
+            const showAboutPage = titleKey.includes('hideous darlings')
+                ? { id: 'hideous-darlings-2023', href: 'hideous-darlings-about.html' }
+                : titleKey.includes('befriending wilderness')
+                    ? { id: 'befriending-wilderness-2026', href: 'befriending-wilderness-about.html' }
+                    : null;
+
+            if (showAboutPage) {
+                section.id = showAboutPage.id;
                 const aboutLink = document.createElement('a');
-                aboutLink.href = 'hideous-darlings-about.html';
+                aboutLink.href = showAboutPage.href;
                 aboutLink.className = 'show-about-link';
 
                 const aboutIcon = document.createElement('span');
